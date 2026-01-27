@@ -1,0 +1,15 @@
+mcq-practice-website/
+│
+├── index.html
+├── quiz.html
+├── certificate.html
+│
+├── admin.html
+├── admin.js
+│
+├── script.js
+│
+├── student.css
+├── admin.css
+│
+└── README.md

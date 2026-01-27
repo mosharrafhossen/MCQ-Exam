@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Certificate of Achievement</title>
+
+<link rel="stylesheet" href="student.css">
+</head>
+<body>
+
+<div class="certificate" id="certBox">
+    <p>Loading certificate...</p>
+</div>
+
+<script>
+    const name = localStorage.getItem("username");
+    const id = localStorage.getItem("studentId");
+    const score = localStorage.getItem("finalScore");
+    const total = localStorage.getItem("totalQuestions");
+    const percentage = localStorage.getItem("percentage");
+    const grade = localStorage.getItem("grade");
+    const result = localStorage.getItem("result");
+
+    const box = document.getElementById("certBox");
+
+    if (!name || !id || !score || !total || !percentage || !grade || !result) {
+        box.innerHTML = `
+            <h2>⚠️ Invalid Access</h2>
+            <p>Please complete the quiz first.</p>
+            <button onclick="location.href='index.html'">Go to Login</button>
+        `;
+    }
+    else if (result !== "PASS") {
+        box.innerHTML = `
+            <h2>❌ Certificate Not Available</h2>
+            <p>You did not pass the exam.</p>
+            <button onclick="location.href='index.html'">Try Again</button>
+        `;
+    }
+    else {
+        box.innerHTML = `
+            <div class="cert-title">Certificate of Achievement</div>
+            <div class="cert-subtitle">
+                This certificate is proudly presented to
+            </div>
+
+            <div class="cert-name">${name}</div>
+
+            <div class="cert-details">
+                for successfully completing the <strong>MCQ Examination</strong><br>
+                with a score of <strong>${score} / ${total}</strong><br>
+                Percentage: <strong>${percentage}%</strong><br>
+                Grade: <strong>${grade}</strong>
+            </div>
+
+            <div class="cert-id">
+                Certificate ID: <strong>${id}</strong>
+            </div>
+
+            <div class="cert-footer">
+                <div class="cert-sign">
+                    <hr>
+                    <strong>Exam Controller</strong><br>
+                    MCQ Authority
+                </div>
+
+                <div class="cert-sign">
+                    <hr>
+                    <strong>Director</strong><br>
+                    Training Institute
+                </div>
+            </div>
+
+            <p style="margin-top:30px;">
+                Date of Issue: ${new Date().toDateString()}
+            </p>
+
+            <button onclick="window.print()">Download / Print</button>
+        `;
+    }
+</script>
+
+</body>
+</html>

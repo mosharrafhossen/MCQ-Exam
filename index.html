@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login | MCQ Practice</title>
+
+    <!-- Student CSS -->
+    <link rel="stylesheet" href="student.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Student Login</h2>
+
+    <!-- USER NAME -->
+    <label for="username">Your Name</label>
+    <input
+        type="text"
+        id="username"
+        placeholder="Enter your name"
+        autocomplete="off"
+    >
+
+    <!-- ID CARD NUMBER -->
+    <label for="studentId">ID Card Number (6 digits)</label>
+    <input
+        type="text"
+        id="studentId"
+        placeholder="Enter 6 digit ID"
+        maxlength="6"
+        inputmode="numeric"
+        pattern="[0-9]{6}"
+    >
+
+    <!-- LANGUAGE -->
+    <label for="language">Select Language</label>
+    <select id="language">
+        <option value="bn">বাংলা</option>
+        <option value="en">English</option>
+    </select>
+
+    <button onclick="login()">Start Quiz</button>
+
+    <p id="msg"></p>
+</div>
+
+<!-- Student Script -->
+<script src="script.js"></script>
+</body>
+</html>

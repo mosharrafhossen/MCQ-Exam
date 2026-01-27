@@ -1,0 +1,170 @@
+/* =====================
+   ADMIN PANEL UI
+===================== */
+
+/* ===== Google Font ===== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+/* ===== Reset ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* ===== Body ===== */
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* ===== Main Container ===== */
+.container {
+    width: 100%;
+    max-width: 520px;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 25px 22px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+}
+
+/* ===== Headings ===== */
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+h3 {
+    margin: 15px 0 10px;
+    color: #444;
+    font-size: 16px;
+}
+
+/* ===== Inputs & Select ===== */
+input,
+select {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    outline: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+input:focus,
+select:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.2);
+}
+
+/* ===== Buttons ===== */
+button {
+    width: 100%;
+    padding: 11px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+/* ===== Logout Button ===== */
+#adminArea > button:last-child {
+    background: #ff4d4d;
+    margin-top: 10px;
+}
+
+#adminArea > button:last-child:hover {
+    background: #e63939;
+}
+
+/* ===== Divider ===== */
+hr {
+    border: none;
+    height: 1px;
+    background: #e0e0e0;
+    margin: 18px 0;
+}
+
+/* ===== Message ===== */
+#msg {
+    text-align: center;
+    margin-top: 8px;
+    font-size: 14px;
+    color: green;
+}
+
+/* ===== Question List & Result Table ===== */
+#questionList,
+#resultTable {
+    margin-top: 10px;
+    padding: 10px;
+    background: #f9f9f9;
+    border-radius: 8px;
+    font-size: 14px;
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+/* ===== Scrollbar ===== */
+#questionList::-webkit-scrollbar,
+#resultTable::-webkit-scrollbar {
+    width: 6px;
+}
+
+#questionList::-webkit-scrollbar-thumb,
+#resultTable::-webkit-scrollbar-thumb {
+    background: #bbb;
+    border-radius: 5px;
+}
+
+/* ===== Result Table ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+th {
+    background: #333;
+    color: #fff;
+}
+
+td,
+th {
+    padding: 6px;
+    text-align: center;
+    border: 1px solid #ccc;
+}
+
+tr:nth-child(even) {
+    background: #f2f2f2;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 480px) {
+    .container {
+        padding: 20px 15px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+}

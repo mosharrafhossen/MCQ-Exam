@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCQ Quiz</title>
+
+    <!-- Student CSS -->
+    <link rel="stylesheet" href="student.css">
+</head>
+<body>
+
+<div class="container">
+    <h2 id="welcome">Welcome</h2>
+
+    <p>
+        ⏱ Time: <span id="time">30</span>s |
+        🎯 Score: <span id="score">0</span>
+    </p>
+
+    <h3 id="question">Loading question...</h3>
+
+    <div id="options"></div>
+
+    <button id="nextBtn" onclick="nextQuestion()">Next</button>
+</div>
+
+<!-- Student Script -->
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | MCQ System</title>
+
+    <!-- Admin CSS -->
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Admin Login</h2>
+
+    <!-- LOGIN AREA -->
+    <div id="loginArea">
+        <input type="text" id="adminUser" placeholder="Username">
+        <input type="password" id="adminPass" placeholder="Password">
+        <button onclick="adminLogin()">Login</button>
+    </div>
+
+    <!-- ADMIN PANEL -->
+    <div id="adminArea" style="display:none;">
+        <hr>
+
+        <!-- QUESTION LIST -->
+        <h3>📚 All Questions</h3>
+
+        <select id="viewLang" onchange="loadQuestions()">
+            <option value="bn">বাংলা</option>
+            <option value="en">English</option>
+        </select>
+
+        <div id="questionList"></div>
+
+        <hr>
+
+        <!-- ADD / EDIT QUESTION -->
+        <h3>➕ Add / Edit Question</h3>
+
+        <select id="lang">
+            <option value="bn">বাংলা</option>
+            <option value="en">English</option>
+        </select>
+
+        <input type="text" id="question" placeholder="Question">
+
+        <input type="text" id="opt1" placeholder="Option 1">
+        <input type="text" id="opt2" placeholder="Option 2">
+        <input type="text" id="opt3" placeholder="Option 3">
+        <input type="text" id="opt4" placeholder="Option 4">
+
+        <select id="answer">
+            <option value="0">Correct: Option 1</option>
+            <option value="1">Correct: Option 2</option>
+            <option value="2">Correct: Option 3</option>
+            <option value="3">Correct: Option 4</option>
+        </select>
+
+        <button onclick="addQuestion()">Save Question</button>
+        <p id="msg"></p>
+
+        <hr>
+
+        <!-- STUDENT RESULT DASHBOARD -->
+        <h3>📊 Student Result Dashboard</h3>
+        <button onclick="loadResults()">Load Results</button>
+        <div id="resultTable"></div>
+
+        <hr>
+
+        <!-- CERTIFICATE VERIFY -->
+        <h3>🔎 Certificate Verify</h3>
+        <input
+            type="text"
+            id="verifyId"
+            placeholder="Enter 6 digit Student ID"
+            maxlength="6"
+        >
+        <button onclick="verifyCertificate()">Verify Certificate</button>
+        <div id="verifyResult"></div>
+
+        <hr>
+
+        <button onclick="adminLogout()">Logout</button>
+    </div>
+</div>
+
+<!-- Admin Script -->
+<script src="admin.js"></script>
+</body>
+</html>

@@ -42,24 +42,121 @@ const defaultQuestions = {
             q: "বাংলাদেশের রাজধানী কী?",
             options: ["ঢাকা", "চট্টগ্রাম", "রাজশাহী", "খুলনা"],
             answer: 0
+        },
+        {
+            q: "বাংলাদেশের জাতীয় ফুল কোনটি?",
+            options: ["শাপলা", "গোলাপ", "রজনীগন্ধা", "সূর্যমুখী"],
+            answer: 0
+        },
+        {
+            q: "বাংলাদেশের জাতীয় পাখি কী?",
+            options: ["ময়না", "দোয়েল", "কাক", "চড়ুই"],
+            answer: 1
+        },
+        {
+            q: "বাংলাদেশের স্বাধীনতা দিবস কবে?",
+            options: ["১৬ ডিসেম্বর", "২৬ মার্চ", "২১ ফেব্রুয়ারি", "৭ মার্চ"],
+            answer: 1
+        },
+        {
+            q: "বাংলাদেশের জাতীয় ফল কোনটি?",
+            options: ["আম", "কাঁঠাল", "কলা", "লিচু"],
+            answer: 1
+        },
+        {
+            q: "বাংলাদেশের মুদ্রার নাম কী?",
+            options: ["রুপি", "ডলার", "টাকা", "দিনার"],
+            answer: 2
+        },
+        {
+            q: "বাংলাদেশের জাতীয় ভাষা কী?",
+            options: ["হিন্দি", "উর্দু", "ইংরেজি", "বাংলা"],
+            answer: 3
+        },
+        {
+            q: "বাংলাদেশের জাতীয় সংগীতের রচয়িতা কে?",
+            options: ["কাজী নজরুল ইসলাম", "জসীম উদ্দীন", "রবীন্দ্রনাথ ঠাকুর", "লালন ফকির"],
+            answer: 2
+        },
+        {
+            q: "বাংলাদেশের পতাকার রঙ কয়টি?",
+            options: ["১টি", "২টি", "৩টি", "৪টি"],
+            answer: 1
+        },
+        {
+            q: "বাংলাদেশের জাতীয় স্মৃতিসৌধ কোথায় অবস্থিত?",
+            options: ["ঢাকা", "সাভার", "চট্টগ্রাম", "রাজশাহী"],
+            answer: 1
         }
     ],
+
     en: [
         {
             q: "Capital of Bangladesh?",
             options: ["Dhaka", "Chittagong", "Khulna", "Rajshahi"],
             answer: 0
+        },
+        {
+            q: "National flower of Bangladesh?",
+            options: ["Rose", "Water Lily", "Sunflower", "Tulip"],
+            answer: 1
+        },
+        {
+            q: "National bird of Bangladesh?",
+            options: ["Crow", "Magpie Robin", "Parrot", "Sparrow"],
+            answer: 1
+        },
+        {
+            q: "Independence Day of Bangladesh?",
+            options: ["16 December", "21 February", "26 March", "7 March"],
+            answer: 2
+        },
+        {
+            q: "National fruit of Bangladesh?",
+            options: ["Mango", "Banana", "Jackfruit", "Litchi"],
+            answer: 2
+        },
+        {
+            q: "Currency of Bangladesh?",
+            options: ["Rupee", "Taka", "Dollar", "Dinar"],
+            answer: 1
+        },
+        {
+            q: "National language of Bangladesh?",
+            options: ["English", "Urdu", "Hindi", "Bengali"],
+            answer: 3
+        },
+        {
+            q: "Who wrote the national anthem of Bangladesh?",
+            options: ["Kazi Nazrul Islam", "Rabindranath Tagore", "Jasimuddin", "Lalon Fakir"],
+            answer: 1
+        },
+        {
+            q: "How many colors are there in the flag of Bangladesh?",
+            options: ["One", "Two", "Three", "Four"],
+            answer: 1
+        },
+        {
+            q: "Where is the National Martyrs' Memorial located?",
+            options: ["Dhaka", "Savar", "Khulna", "Sylhet"],
+            answer: 1
         }
     ]
 };
 
-const storedAdminQuestions = JSON.parse(localStorage.getItem("adminQuestions"));
 
-const questions = (storedAdminQuestions &&
-    ((storedAdminQuestions.bn && storedAdminQuestions.bn.length) ||
-     (storedAdminQuestions.en && storedAdminQuestions.en.length)))
-    ? storedAdminQuestions
-    : defaultQuestions;
+const storedAdminQuestions = JSON.parse(localStorage.getItem("adminQuestions")) || {};
+
+const questions = {
+    bn: (storedAdminQuestions.bn && storedAdminQuestions.bn.length)
+        ? storedAdminQuestions.bn
+        : defaultQuestions.bn,
+
+    en: (storedAdminQuestions.en && storedAdminQuestions.en.length)
+        ? storedAdminQuestions.en
+        : defaultQuestions.en
+};
+
 
 /**********************
  * QUIZ VARIABLES
